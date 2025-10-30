@@ -98,6 +98,8 @@ The following steps must be proposed as a pull request to `release/<PATCH_VERSIO
 
 #### Release
 
+From GitHub UI:
+
 1. Go to the [publish action](https://github.com/mui/material-ui/actions/workflows/publish.yml).
 2. Choose "Run workflow" dropdown
 
@@ -110,6 +112,20 @@ The following steps must be proposed as a pull request to `release/<PATCH_VERSIO
 3. Click "Run workflow"
 4. Refresh the page to see the newly created workflow, and click it.
 5. The next screen shows "@username requested your review to deploy to npm-publish", click "Review deployments" and authorize your workflow run. **Never approve workflow runs you didn't initiaite.**
+
+From terminal:
+
+1. Run `pnpm release:publish`. You may be asked to authenticate with GitHub when running the command for the first time or after a very long time.
+2. It'll automatically fetch the latest merged release PR and ask for confirmation before publishing.
+3. If you already know the sha of the commit, you can directly do `pnpm release:publish --sha your-sha`.
+4. Other flags for the command:
+
+   > - **--dry-run** Used for debugging.
+   > - **--github-release** Pass if you want a GitHub release to be automatically created from the changelog.
+   > - **--dist-tag** Use to publish legacy or canary versions.
+
+5. This command invokes the same GitHub action as above behind the scene. It'll log the url which can be opened to see the latest workflow run.
+6. Open the latest workflow run and proceed with the approval.
 
 #### Documentation
 
